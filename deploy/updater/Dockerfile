@@ -1,6 +1,6 @@
 # The LMS updater: the Docker CLI with Compose, git, and the update loop. It drives the host's
 # Docker through the mounted socket and the repo mounted at its own path (see docker-compose.yml).
-FROM docker:28.5.2-cli@sha256:625d9431a9f54c5a2bc90f24f0e1c3d55b1349fd857dd85035f98c2c9acbdd4d
+FROM docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25
 # openssh-keygen: git checks the commits' SSH signatures with it (update.sh, signed deploys).
 RUN apk add --no-cache bash git curl jq tzdata coreutils openssh-keygen \
   && git config --system --add safe.directory '*'
